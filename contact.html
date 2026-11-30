@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us | CLIN-PHARM LINKS</title>
+<meta name="description" content="Contact CLIN-PHARM LINKS in Nairobi City, Kenya.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23E8633C'/><text x='50' y='68' font-size='55' text-anchor='middle' fill='white'>⛨</text></svg>">
+</head>
+<body>
+<header><div class="container nav">
+      <a class="logo" href="index.html"><span class="logo-icon">⛨</span> CLIN-PHARM <span style="color:var(--amber)">LINKS</span></a>
+      <ul class="nav-links"><li><a href="index.html" class="">Home</a></li><li><a href="directory.html" class="">Directory</a></li><li><a href="wellness.html" class="">Gyms & Wellness</a></li><li><a href="shop.html" class="">Shop</a></li><li><a href="book.html" class="">Book Services</a></li><li><a href="advertise.html" class="">Advertise</a></li><li><a href="contact.html" class="active">Contact</a></li></ul>
+      <button class="burger" aria-label="Menu">☰</button>
+    </div></header>
+
+<section><div class="container">
+  <h1 class="section-title">📞 Contact Us</h1>
+  <p class="section-sub">Questions about bookings, orders, partnerships or advertising? We are happy to help.</p>
+  <div class="grid-3" style="margin-bottom:48px">
+    <div class="tile"><div class="emoji">📱</div><h3>Call / WhatsApp</h3><p style="font-size:1.1rem;font-weight:700"><a href="tel:+254704751598">+254 704 751 598</a></p></div>
+    <div class="tile"><div class="emoji">✉️</div><h3>Email</h3><p style="font-size:1.05rem;font-weight:700"><a href="mailto:moelonpoint@gmail.com">moelonpoint@gmail.com</a></p></div>
+    <div class="tile"><div class="emoji">📍</div><h3>Location</h3><p style="font-weight:700">Nairobi City, Kenya 🇰🇪</p></div>
+  </div>
+  <div class="form-card"><form data-demo>
+    <label for="cname">Your Name</label><input id="cname" required placeholder="Full name">
+    <label for="cemail">Email or Phone</label><input id="cemail" required placeholder="How should we reach you?">
+    <label for="csub">Subject</label>
+    <select id="csub"><option>General question</option><option>Booking help</option><option>Order / refill support</option><option>Advertising enquiry</option><option>Become a partner</option></select>
+    <label for="cmsg">Message</label><textarea id="cmsg" rows="4" required placeholder="Write your message..."></textarea>
+    <button class="btn btn-primary" type="submit" style="margin-top:20px;width:100%">Show Demo Notice</button>
+  </form></div>
+</div></section>
+
+<footer><div class="container">
+      <div class="foot-grid">
+        <div><h4>CLIN-PHARM LINKS</h4><p>A static prototype exploring a directory for clinics, pharmacies, gyms and wellness centres in Kenya.</p></div>
+        <div><h4>Quick Links</h4><ul>
+          <li><a href="directory.html">Partner Directory</a></li>
+          <li><a href="book.html">Book a Service</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="advertise.html">Advertise With Us</a></li></ul></div>
+        <div><h4>Services</h4><ul>
+          <li><a href="wellness.html">Gyms & Wellness</a></li>
+          <li><a href="shop.html">Cosmetics</a></li>
+          <li><a href="shop.html">Prescription Refills</a></li>
+          <li><a href="contact.html">Support</a></li></ul></div>
+        <div><h4>Contact</h4><ul>
+          <li>📞 +254 704 751 598</li>
+          <li>✉️ moelonpoint@gmail.com</li>
+          <li>📍 Nairobi City, Kenya</li></ul></div>
+      </div>
+      <div class="copy">© 2026 CLIN-PHARM LINKS — All rights reserved. | Contact: moelonpoint@gmail.com | +254 704 751 598 | Nairobi City, Kenya</div>
+    </div></footer>
+<button id="chatFab" title="Customer Support">💬</button>
+<div id="chatBox" role="dialog" aria-label="Customer support chat">
+  <div class="chat-head"><strong>💬 CLIN-PHARM Support</strong><button id="chatClose" aria-label="Close">✕</button></div>
+  <div id="chatLog"></div>
+  <div class="chat-quick">
+    <button data-q="book appointment">📅 Book a service</button>
+    <button data-q="prescription refill">💊 Refill prescription</button>
+    <button data-q="cosmetics">🧴 Cosmetics</button>
+    <button data-q="advertise rates">📢 Ad rates</button>
+    <button data-q="gym wellness supplements">💪 Gym & wellness</button>
+  </div>
+  <div class="chat-input">
+    <input id="chatInput" type="text" placeholder="Type your message..." aria-label="Type your message">
+    <button id="chatSend">Send</button>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

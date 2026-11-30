@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Services | CLIN-PHARM LINKS</title>
+<meta name="description" content="Book clinic appointments and services through CLIN-PHARM LINKS, Kenya.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23E8633C'/><text x='50' y='68' font-size='55' text-anchor='middle' fill='white'>⛨</text></svg>">
+</head>
+<body>
+<header><div class="container nav">
+      <a class="logo" href="index.html"><span class="logo-icon">⛨</span> CLIN-PHARM <span style="color:var(--amber)">LINKS</span></a>
+      <ul class="nav-links"><li><a href="index.html" class="">Home</a></li><li><a href="directory.html" class="">Directory</a></li><li><a href="wellness.html" class="">Gyms & Wellness</a></li><li><a href="shop.html" class="">Shop</a></li><li><a href="book.html" class="active">Book Services</a></li><li><a href="advertise.html" class="">Advertise</a></li><li><a href="contact.html" class="">Contact</a></li></ul>
+      <button class="burger" aria-label="Menu">☰</button>
+    </div></header>
+
+<section><div class="container">
+  <h1 class="section-title">📅 Book a Service</h1>
+  <p class="section-sub">This sample form does not submit or store requests. No providers are enrolled, and appointments are not confirmed through this site.</p>
+  <div class="form-card"><form data-demo>
+    <label for="bname">Full Name</label><input id="bname" required placeholder="e.g. John Mwangi">
+    <label for="bphone">Phone Number</label><input id="bphone" required placeholder="+254 7XX XXX XXX">
+    <label for="bpartner">Select Sample Service</label>
+    <select id="bpartner">
+      <option>Clinic appointment (sample)</option>
+      <option>Pharmacy service (sample)</option>
+      <option>Gym session (sample)</option>
+      <option>Wellness service (sample)</option>
+      <option>Other (specify in notes)</option>
+    </select>
+    <label for="bdate">Preferred Date</label><input id="bdate" type="date" required>
+    <label for="btime">Preferred Time</label><input id="btime" type="time" required>
+    <label for="bnotes">Notes (optional)</label><textarea id="bnotes" rows="3" placeholder="Anything we should tell the partner?"></textarea>
+    <button class="btn btn-primary" type="submit" style="margin-top:20px;width:100%">Show Demo Notice</button>
+    <p class="form-note">Demo only: do not enter sensitive personal or health information. No message is sent. Contact a provider directly to arrange an appointment.</p>
+  </form></div>
+</div></section>
+
+<footer><div class="container">
+      <div class="foot-grid">
+        <div><h4>CLIN-PHARM LINKS</h4><p>A static prototype exploring a directory for clinics, pharmacies, gyms and wellness centres in Kenya.</p></div>
+        <div><h4>Quick Links</h4><ul>
+          <li><a href="directory.html">Partner Directory</a></li>
+          <li><a href="book.html">Book a Service</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="advertise.html">Advertise With Us</a></li></ul></div>
+        <div><h4>Services</h4><ul>
+          <li><a href="wellness.html">Gyms & Wellness</a></li>
+          <li><a href="shop.html">Cosmetics</a></li>
+          <li><a href="shop.html">Prescription Refills</a></li>
+          <li><a href="contact.html">Support</a></li></ul></div>
+        <div><h4>Contact</h4><ul>
+          <li>📞 +254 704 751 598</li>
+          <li>✉️ moelonpoint@gmail.com</li>
+          <li>📍 Nairobi City, Kenya</li></ul></div>
+      </div>
+      <div class="copy">© 2026 CLIN-PHARM LINKS — All rights reserved. | Contact: moelonpoint@gmail.com | +254 704 751 598 | Nairobi City, Kenya</div>
+    </div></footer>
+<button id="chatFab" title="Customer Support">💬</button>
+<div id="chatBox" role="dialog" aria-label="Customer support chat">
+  <div class="chat-head"><strong>💬 CLIN-PHARM Support</strong><button id="chatClose" aria-label="Close">✕</button></div>
+  <div id="chatLog"></div>
+  <div class="chat-quick">
+    <button data-q="book appointment">📅 Book a service</button>
+    <button data-q="prescription refill">💊 Refill prescription</button>
+    <button data-q="cosmetics">🧴 Cosmetics</button>
+    <button data-q="advertise rates">📢 Ad rates</button>
+    <button data-q="gym wellness supplements">💪 Gym & wellness</button>
+  </div>
+  <div class="chat-input">
+    <input id="chatInput" type="text" placeholder="Type your message..." aria-label="Type your message">
+    <button id="chatSend">Send</button>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
