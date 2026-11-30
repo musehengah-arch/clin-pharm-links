@@ -4,51 +4,52 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Book Services | CLIN-PHARM LINKS</title>
-<meta name="description" content="Book clinic appointments and services through CLIN-PHARM LINKS, Kenya.">
+<meta name="description" content="Request a clinic, fitness or wellness appointment through WhatsApp.">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
 </head>
 <body>
 <header><div class="container nav">
       <a class="logo" href="index.html"><img class="brand-mark" src="assets/logo.svg" alt="" width="44" height="44"><span class="brand-name">CLIN-PHARM <span>LINKS</span></span></a>
-      <ul class="nav-links" id="primary-navigation"><li><a href="index.html" class="">Home</a></li><li><a href="directory.html" class="">Directory</a></li><li><a href="wellness.html" class="">Gyms & Wellness</a></li><li><a href="shop.html" class="">Shop</a></li><li><a href="book.html" class="active">Book Services</a></li><li><a href="advertise.html" class="">Advertise</a></li><li><a href="contact.html" class="">Contact</a></li></ul>
+      <ul class="nav-links" id="primary-navigation"><li><a href="index.html" class="">Home</a></li><li><a href="directory.html" class="">Directory</a></li><li><a href="wellness.html" class="">Gyms & Wellness</a></li><li><a href="shop.html" class="">Products</a></li><li><a href="book.html" class="active">Book Services</a></li><li><a href="advertise.html" class="">Advertise</a></li><li><a href="contact.html" class="">Contact</a></li></ul>
       <button class="burger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-navigation">☰</button>
     </div></header>
 
 <section><div class="container">
-  <h1 class="section-title">📅 Book a Service</h1>
-  <p class="section-sub">This sample form does not submit or store requests. No providers are enrolled, and appointments are not confirmed through this site.</p>
-  <div class="form-card"><form data-demo>
-    <label for="bname">Full Name</label><input id="bname" required placeholder="e.g. John Mwangi">
-    <label for="bphone">Phone Number</label><input id="bphone" required placeholder="+254 7XX XXX XXX">
-    <label for="bpartner">Select Sample Service</label>
-    <select id="bpartner">
-      <option>Clinic appointment (sample)</option>
-      <option>Pharmacy service (sample)</option>
-      <option>Gym session (sample)</option>
-      <option>Wellness service (sample)</option>
-      <option>Other (specify in notes)</option>
+  <h1 class="section-title">📅 Request an Appointment</h1>
+  <p class="section-sub">Send your preferred service, date and time to our team on WhatsApp. We’ll check availability and reply to confirm; submitting a request does not reserve a slot.</p>
+  <div class="form-card"><form data-whatsapp-form data-enquiry-title="Appointment request">
+    <label for="bname">Your Name</label><input id="bname" name="Name" autocomplete="name" required placeholder="Your full name">
+    <label for="bphone">Your WhatsApp Number</label><input id="bphone" name="Callback number" type="tel" autocomplete="tel" required placeholder="+254 7XX XXX XXX">
+    <label for="bpartner">Service</label>
+    <select id="bpartner" name="Service" required>
+      <option value="">Choose a service</option>
+      <option>Clinic appointment</option>
+      <option>Dental appointment</option>
+      <option>Fitness session</option>
+      <option>Wellness service</option>
+      <option>Other service</option>
     </select>
-    <label for="bdate">Preferred Date</label><input id="bdate" type="date" required>
-    <label for="btime">Preferred Time</label><input id="btime" type="time" required>
-    <label for="bnotes">Notes (optional)</label><textarea id="bnotes" rows="3" placeholder="Anything we should tell the partner?"></textarea>
-    <button class="btn btn-primary" type="submit" style="margin-top:20px;width:100%">Show Demo Notice</button>
-    <p class="form-note">Demo only: do not enter sensitive personal or health information. No message is sent. Contact a provider directly to arrange an appointment.</p>
+    <label for="bpartnerName">Preferred provider or area (optional)</label><input id="bpartnerName" name="Preferred provider or area" placeholder="Provider name or area">
+    <label for="bdate">Preferred Date</label><input id="bdate" name="Preferred date" type="date" required>
+    <label for="btime">Preferred Time</label><input id="btime" name="Preferred time" type="time" required>
+    <button class="btn btn-primary" type="submit" style="margin-top:20px;width:100%">Continue to WhatsApp</button>
+    <p class="form-note">Your details are passed to WhatsApp to prepare the message. Review it before sending; our team receives it only if you send it. Do not include symptoms, diagnoses, prescriptions or other medical details.</p>
   </form></div>
 </div></section>
 
 <footer><div class="container">
       <div class="foot-grid">
-        <div><h4>CLIN-PHARM LINKS</h4><p>A static prototype exploring a directory for clinics, pharmacies, gyms and wellness centres in Kenya.</p></div>
+        <div><h4>CLIN-PHARM LINKS</h4><p>Connecting people in Kenya with healthcare, pharmacy, fitness and wellness information.</p></div>
         <div><h4>Quick Links</h4><ul>
           <li><a href="directory.html">Partner Directory</a></li>
           <li><a href="book.html">Book a Service</a></li>
-          <li><a href="shop.html">Shop</a></li>
+          <li><a href="shop.html">Products</a></li>
           <li><a href="advertise.html">Advertise With Us</a></li></ul></div>
         <div><h4>Services</h4><ul>
           <li><a href="wellness.html">Gyms & Wellness</a></li>
-          <li><a href="shop.html">Cosmetics</a></li>
-          <li><a href="shop.html">Prescription Refills</a></li>
+          <li><a href="shop.html">Products</a></li>
+          <li><a href="shop.html">Pharmacy Information</a></li>
           <li><a href="contact.html">Support</a></li></ul></div>
         <div><h4>Contact</h4><ul>
           <li>📞 +254 704 751 598</li>
@@ -63,7 +64,7 @@
   <div id="chatLog" aria-live="polite" aria-relevant="additions"></div>
   <div class="chat-quick">
     <button data-q="book appointment">📅 Book a service</button>
-    <button data-q="prescription refill">💊 Refill prescription</button>
+    <button data-q="prescription safety">💊 Prescription safety</button>
     <button data-q="cosmetics">🧴 Cosmetics</button>
     <button data-q="advertise rates">📢 Ad rates</button>
     <button data-q="gym wellness supplements">💪 Gym & wellness</button>

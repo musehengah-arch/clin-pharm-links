@@ -17,9 +17,9 @@ if (burger && navLinks) {
 }
 
 const notice = document.createElement('aside');
-notice.className = 'prototype-notice';
+notice.className = 'service-notice';
 notice.setAttribute('role', 'status');
-notice.textContent = 'Prototype website: listings, photos, products, prices, and offers are illustrative examples only. This site does not process bookings, payments, or form submissions.';
+notice.textContent = 'Appointment requests open WhatsApp for manual follow-up; a booking is not confirmed until our team replies. This website does not take payments or collect prescriptions.';
 document.querySelector('header')?.insertAdjacentElement('afterend', notice);
 
 // Toast helper
@@ -29,12 +29,17 @@ function toast(msg){
   setTimeout(()=>t.classList.remove('show'), 3200);
 }
 
-// Static prototype forms do not send or store submissions.
-document.querySelectorAll('form[data-demo]').forEach(f=>{
-  f.addEventListener('submit', e=>{
-    e.preventDefault();
-    toast('This is a demo form. Nothing was sent or saved; please contact us directly.');
-    f.reset();
+document.querySelectorAll('form[data-whatsapp-form]').forEach(form=>{
+  form.addEventListener('submit', event=>{
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+
+    const fields = Array.from(new FormData(form).entries())
+      .filter(([, value]) => String(value).trim())
+      .map(([label, value]) => `${label}: ${String(value).trim()}`);
+    const message = [`CLIN-PHARM LINKS — ${form.dataset.enquiryTitle || 'Enquiry'}`, '', ...fields].join('\n');
+    const url = `https://wa.me/254704751598?text=${encodeURIComponent(message)}`;
+    window.location.assign(url);
   });
 });
 
@@ -72,15 +77,15 @@ if (chatFab && chatBox){
   const chatSend = document.getElementById('chatSend');
 
   const brain = [
-    {keys:['book','appointment','consult'], r:'The booking page is a demonstration only; it does not send requests or confirm appointments. Contact us directly at +254 704 751 598 or moelonpoint@gmail.com.'},
-    {keys:['advertise','ad rate','rates','advertis','pricing','banner'], r:'The advertising packages and prices shown are examples, not current offers. Please contact moelonpoint@gmail.com to discuss availability and pricing.'},
-    {keys:['refill','prescription','repeat'], r:'This prototype cannot process prescription refills. Do not enter medical information in the demo form. Contact a licensed pharmacy directly for prescription services.'},
-    {keys:['cosmetic','beauty','skin'], r:'The products shown on the Shop page are sample listings only and cannot be purchased through this prototype.'},
-    {keys:['gym','fitness','wellness','supplement','protein'], r:'The Gyms & Wellness page contains sample listings only. No providers or products are currently enrolled through this prototype.'},
-    {keys:['location','where','find','nairobi'], r:'The contact details on this site are provided by the site owner. The directory currently contains no verified partner listings.'},
+    {keys:['book','appointment','consult'], r:'Send your preferred service, date and time through the booking form. WhatsApp opens with your request; our team will check availability and reply. Your appointment is not reserved until confirmed.'},
+    {keys:['advertise','ad rate','rates','advertis','pricing','banner'], r:'Message us on WhatsApp through the Advertise page for current listing options and pricing.'},
+    {keys:['refill','prescription','repeat'], r:'We do not process prescription refills through this website. Do not send prescriptions or medical details here; contact a licensed pharmacy directly.'},
+    {keys:['cosmetic','beauty','skin'], r:'Our product catalogue is being updated. Contact us on WhatsApp to ask about current availability; no online checkout is available.'},
+    {keys:['gym','fitness','wellness','supplement','protein'], r:'Provider listings are being updated. Contact us to ask about current gym and wellness availability.'},
+    {keys:['location','where','find','nairobi'], r:'The directory is being updated. Contact us to ask about a provider or to recommend one for verification.'},
     {keys:['contact','phone','email','whatsapp'], r:'Reach us at +254 704 751 598 or moelonpoint@gmail.com.'},
-    {keys:['payment','mpesa','pay'], r:'This website does not accept or process payments.'},
-    {keys:['hi','hello','hey','habari'], r:'Karibu CLIN-PHARM LINKS! 😊 This is a prototype. Ask me about sample listings, the demo forms, or how to contact us.'},
+    {keys:['payment','mpesa','pay'], r:'This website does not take payments. Confirm any payment details directly with the provider after your service is confirmed.'},
+    {keys:['hi','hello','hey','habari'], r:'Karibu CLIN-PHARM LINKS! 😊 You can request appointments on WhatsApp or contact us about provider and product availability.'},
     {keys:['thank','asante'], r:'Karibu sana! Is there anything else I can help you with?'},
   ];
 
@@ -97,7 +102,7 @@ if (chatFab && chatBox){
     for (const b of brain){
       if (b.keys.some(k => q.includes(k))){ addMsg(b.r, 'bot'); return; }
     }
-    addMsg('I don\'t have an exact answer. Contact us at moelonpoint@gmail.com or +254 704 751 598. This prototype does not provide medical advice or process requests.', 'bot');
+    addMsg('I don\'t have an exact answer. Contact us at moelonpoint@gmail.com or +254 704 751 598. This website does not provide medical advice.', 'bot');
   }
 
   function send(){
@@ -114,6 +119,5 @@ if (chatFab && chatBox){
     b.addEventListener('click', ()=>{ addMsg(b.textContent,'user'); setTimeout(()=>botReply(b.dataset.q || b.textContent), 400); });
   });
 
-  // Welcome message
-  addMsg('Hello! 👋 Welcome to the CLIN-PHARM LINKS prototype. Listings, products, and forms are examples only.', 'bot');
+  addMsg('Hello! 👋 Welcome to CLIN-PHARM LINKS. You can request an appointment through WhatsApp or ask about provider availability.', 'bot');
 }
