@@ -19,7 +19,7 @@ if (burger && navLinks) {
 const notice = document.createElement('aside');
 notice.className = 'prototype-notice';
 notice.setAttribute('role', 'status');
-notice.textContent = 'Prototype website: listings, products, prices, and offers are examples only. This site does not process bookings, payments, or form submissions.';
+notice.textContent = 'Prototype website: listings, photos, products, prices, and offers are illustrative examples only. This site does not process bookings, payments, or form submissions.';
 document.querySelector('header')?.insertAdjacentElement('afterend', notice);
 
 // Toast helper
@@ -41,9 +41,31 @@ document.querySelectorAll('form[data-demo]').forEach(f=>{
 // ===== Customer Support Chat Widget =====
 const chatFab = document.getElementById('chatFab');
 const chatBox = document.getElementById('chatBox');
+window.addEventListener('keydown', event => {
+  if (event.key !== 'Escape') return;
+  if (navLinks?.classList.contains('open')) {
+    navLinks.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false');
+    burger.focus();
+  }
+  if (chatBox?.classList.contains('open')) {
+    chatBox.classList.remove('open');
+    chatFab.setAttribute('aria-expanded', 'false');
+    chatFab.focus();
+  }
+});
 if (chatFab && chatBox){
-  chatFab.addEventListener('click', ()=> chatBox.classList.toggle('open'));
-  document.getElementById('chatClose').addEventListener('click', ()=> chatBox.classList.remove('open'));
+  chatFab.setAttribute('aria-controls', 'chatBox');
+  chatFab.setAttribute('aria-expanded', 'false');
+  chatFab.addEventListener('click', ()=>{
+    const isOpen = chatBox.classList.toggle('open');
+    chatFab.setAttribute('aria-expanded', String(isOpen));
+  });
+  document.getElementById('chatClose').addEventListener('click', ()=>{
+    chatBox.classList.remove('open');
+    chatFab.setAttribute('aria-expanded', 'false');
+    chatFab.focus();
+  });
 
   const chatLog = document.getElementById('chatLog');
   const chatInput = document.getElementById('chatInput');

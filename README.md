@@ -15,9 +15,12 @@ Listings, products, prices, offers, and advertising packages are illustrative ex
 
 ## Prototype features
 - Fully responsive (mobile, tablet, desktop)
+- Custom CLIN-PHARM LINKS logo and CC0 stock photography
 - Customer support chat widget with informational prototype responses
 - Demo forms that do not transmit or store submissions
-- Copyright-free AI-style SVG illustrations (no external image dependencies)
+- Original vector illustrations and local image assets; the site has no runtime image-service dependency
+
+Photo sources and CC0 1.0 license details are recorded in [`assets/IMAGE-CREDITS.md`](assets/IMAGE-CREDITS.md). The photos are illustrative stock images, not pictures of enrolled providers.
 
 ## GitHub Pages
 
